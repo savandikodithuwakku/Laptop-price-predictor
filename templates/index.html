@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laptop Price Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <div class="conatiner">
+        <div class="title">
+            <h1>Laptop Price Predictor</h1>
+        </div> 
+        <form action="/" method="post">
+            <div class="form-grid">
+
+                <div class="input-container">
+                    <label for="ram">RAM (GB):</label>
+                    <input type="text" id="ram" name="ram" required value="{{ ram if ram else '' }}">
+                </div>
+
+                <div class="input-container">
+                    <label for="weight">Weight (kg):</label>
+                    <input type="text" id="weight" name="weight" required value="{{ weight if weight else '' }}">
+                </div>
+
+                <div class="input-container">
+                    <label for="company">Company:</label>
+                    <select id="company" name="company" required>
+                        <option value="" disabled selected>Select a company</option>
+                        <option value="Acer" {% if company=='Acer' %}selected{% endif %}>Acer</option>
+                        <option value="Apple" {% if company=='Apple' %}selected{% endif %}>Apple</option>
+                        <option value="Asus" {% if company=='Asus' %}selected{% endif %}>Asus</option>
+                        <option value="Dell" {% if company=='Dell' %}selected{% endif %}>Dell</option>
+                        <option value="HP" {% if company=='HP' %}selected{% endif %}>HP</option>
+                        <option value="Lenovo" {% if company=='Lenovo' %}selected{% endif %}>Lenovo</option>
+                        <option value="MSI" {% if company=='MSI' %}selected{% endif %}>MSI</option>
+                        <option value="Toshiba" {% if company=='Toshiba' %}selected{% endif %}>Toshiba</option>
+                        <option value="Other" {% if company=='Other' %}selected{% endif %}>Other</option>
+                    </select>
+                </div>
+
+                <div class="input-container">
+                    <label for="typename">Type Name:</label>
+                    <select id="typename" name="typename" required>
+                        <option value="" disabled selected>Select a type</option>
+                        <option value="2 in 1 Convertible" {% if typename=='2 in 1 Convertible' %}selected{% endif %}>2 in 1 Convertible</option>
+                        <option value="Gaming" {% if typename=='Gaming' %}selected{% endif %}>Gaming</option>
+                        <option value="Netbook" {% if typename=='Netbook' %}selected{% endif %}>Netbook</option>
+                        <option value="Notebook" {% if typename=='Notebook' %}selected{% endif %}>Notebook</option>
+                        <option value="Ultrabook" {% if typename=='Ultrabook' %}selected{% endif %}>Ultrabook</option>
+                        <option value="Workstation" {% if typename=='Workstation' %}selected{% endif %}>Workstation</option>
+                    </select>
+                </div>
+
+                <div class="input-container">
+                    <label for="os">Operating System:</label>
+                    <select id="os" name="os" required>
+                        <option value="" disabled selected>Select OS</option>
+                        <option value="Linux" {% if os=='Linux' %}selected{% endif %}>Linux</option>
+                        <option value="Mac" {% if os=='Mac' %}selected{% endif %}>Mac</option>
+                        <option value="Windows" {% if os=='Windows' %}selected{% endif %}>Windows</option>
+                        <option value="Other" {% if os=='Other' %}selected{% endif %}>Other</option>
+                    </select>
+                </div>
+
+                <div class="input-container">
+                    <label for="cpu">CPU:</label>
+                    <select id="cpu" name="cpu" required>
+                        <option value="" disabled selected>Select CPU</option>
+                        <option value="AMD" {% if cpu=='AMD' %}selected{% endif %}>AMD</option>
+                        <option value="Intel Core i3" {% if cpu=='Intel Core i3' %}selected{% endif %}>Intel Core i3</option>
+                        <option value="Intel Core i5" {% if cpu=='Intel Core i5' %}selected{% endif %}>Intel Core i5</option>
+                        <option value="Intel Core i7" {% if cpu=='Intel Core i7' %}selected{% endif %}>Intel Core i7</option>
+                        <option value="Other" {% if cpu=='Other' %}selected{% endif %}>Other</option>
+                    </select>
+                </div>
+
+                <div class="input-container">
+                    <label for="gpu">GPU:</label>
+                    <select id="gpu" name="gpu" required>
+                        <option value="" disabled selected>Select GPU</option>
+                        <option value="AMD" {% if gpu=='AMD' %}selected{% endif %}>AMD</option>
+                        <option value="Intel" {% if gpu=='Intel' %}selected{% endif %}>Intel</option>
+                        <option value="Nvidia" {% if gpu=='Nvidia' %}selected{% endif %}>Nvidia</option>
+                    </select>
+                </div>
+
+                <div class="input-container checkbox-row">
+                    <label>Screen features:</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label"><input type="checkbox" id="touchscreen" name="touchscreen" {% if touchscreen %}checked{% endif %}> Touchscreen</label>
+                        <label class="checkbox-label"><input type="checkbox" id="ips" name="ips" {% if ips %}checked{% endif %}> IPS</label>
+                    </div>
+                </div>
+
+            </div> <!-- end .form-grid -->
+
+            <div class="form-actions">
+                <button type="submit">Predict Price</button>
+            </div>
+        </form>
+
+        <p>
+            <div class="result" {% if pred == 0 %}style="display: none;"{% endif %} > <!-- if pred is 0(first page load) then hide this div of showing results-->
+                <!-- {{pred}} -->
+                {% if pred != 0 %}        <!-- if pred is not 0 -->
+                    <h2>Predicted Price: Rs. {{ pred }}</h2>
+                {% endif %}
+            </div>
+        </p>
+    </div>
+</body>
+</html>
